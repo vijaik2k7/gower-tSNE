@@ -118,3 +118,11 @@ ggplot(aes(x=X, y=Y,), data=tnse_data)+geom_point(aes(color=cluster, label=name)
 
 
 #####Inspired from http://dpmartin42.github.io/blogposts/r/cluster-mixed-types
+---
+
+## Why This Matters & What I'd Do Differently Today
+
+- **Why this matters**: Standard k-means + Euclidean distance silently breaks on mixed numeric and categorical tables (one-hot encoding distorts distances and variance). Pairing Gower dissimilarity with PAM (Partitioning Around Medoids) and visualizing the precomputed distance matrix with t-SNE is a clean, practical pattern for mixed-type segmentation.
+- **What I'd do differently today**:
+  - Compare t-SNE against **UMAP** on the same Gower distance matrix—t-SNE preserves local neighborhoods well, but inter-cluster distances and cluster sizes on a t-SNE plot can be misleading.
+  - Sweep perplexity values and check silhouette width stability across multiple random seeds rather than relying on a single seed (`set.seed(1)`), and document feature weighting sensitivity in Gower distance when binary flags dominate continuous ratios.
